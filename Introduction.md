@@ -1,4 +1,3 @@
-## Introduction
 In today's dynamic work environment, managing employee leave can often become a complex and time-consuming task. Traditional leave management methods typically involve multiple systems that can lead to inefficiencies, delays, and poor communication. The Frappe-Slack Leave Integration offers a powerful solution to streamline this process.
 
 ### The Challenges
