@@ -48,8 +48,8 @@ The Frappe-Slack Connector app utilizes Slack's signing secret to authenticate i
 When the app receives a request, it recreates the signature using the same method as Slack, combining the request body, timestamp, and the app's stored signing secret. The app then compares this recreated signature with the one provided in the request headers. If they match, it confirms the request's authenticity. This verification process is crucial for maintaining the security of the integration, preventing unauthorized access or tampering with the app's functionality.
 
 It's important to keep the signing secret secure and implement additional safeguards, such as checking the request's timestamp to prevent replay attacks.
-Implement a time check to prevent replay attacks (e.g., reject requests older than 5 minutes).
-Use constant-time comparison (`hmac.compare_digest()`) to prevent timing attacks.
+We implemented a time check to prevent replay attacks (e.g., reject requests older than 5 minutes).
+And used constant-time comparison (`hmac.compare_digest()`) to prevent timing attacks.
 
 For more details, read [Slack docs](https://api.slack.com/authentication/verifying-requests-from-slack)
 
