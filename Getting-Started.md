@@ -114,3 +114,7 @@ The users who are not connected to slack and also the ones connected to slack bu
 ---
 
 Following these steps will allow you to integrate the Frappe Slack connector successfully and start using it for leave management directly within Slack!
+
+## Running Locally
+For running the app locally, you'd want to use [ngrok](https://ngrok.com/) and use a free tunnel to connect Slack with your localhost.  
+Also, look into our other dev-tools for developing, debugging and hosting frappe apps: [frappe-manager](https://github.com/rtcamp/frappe-manager)
