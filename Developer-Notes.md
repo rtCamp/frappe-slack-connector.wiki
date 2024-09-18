@@ -33,7 +33,8 @@ _**Note**: for debugging `attendance_channel` function better use `bench execute
 - `/api/method/frappe_slack_connector.api.slack_interactions.event`: Processes incoming Slack events, this is used as an entry-point for all slack related events. Dispatches the correct handler based on `action_id` or `callback_id` specified by Slack during invocation.
 - `/api/method/frappe_slack_connector.api.slash_leave.slash_leave`: Webhook url for `/apply-leave` command, provides the functionality to create and handle new leave requests.
 
-## Configuration  Ensure the following instance variables are set for the app to work correctly:
+## Configuration 
+Ensure the following instance variables are set for the app to work correctly:
 - `SLACK_BOT_TOKEN`: This is the most important parameter, `Frappe` controls the slack bot using this token provided in [slack app dashboard](https://api.slack.com/apps).
 - `SLACK_CHANNEL_ID`: The channel id is the one where attendance updates are to be sent every working day.
 - `SLACK_SIGNATURE`: The secret key that is used to digitally sign the requests by slack, this is used to verify that request originated from slack itself.
@@ -63,4 +64,5 @@ For more indulged debugging, you can use [vscode-debugger](https://github.com/rt
 
 ## Future Improvements
 - Add timesheet integration
+- Better slack events routing
 - Better documentation
