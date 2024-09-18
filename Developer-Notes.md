@@ -54,7 +54,7 @@ _**NOTE**: Keep your signing secret secure and never expose it publicly._
 Errors from Frappe are handled and shown in Slack UI. Apart from that, internal errors are logged in `Error Log List` that you can access from the `awesomebar` in frappe navbar. (You can invoke it with `Cmd + G`)
 
 ## Known Issues and Limitations
-- Be of Slack API rate limits, requests may fail if a lot of requests are made concurrently
+- Be mindful of Slack API rate limits, requests may fail if a lot of requests are made concurrently
 - In case Slack is unable to connect with Frappe, due to firewall or other restrictions, things can break with status code `417 Expectation Failed` and `curl-error`/`dispatch-failed` if it is unable to correctly invoke the method. Make sure the application is hosted and is publicly accessible from Slack.
 
 ## Future Improvements
