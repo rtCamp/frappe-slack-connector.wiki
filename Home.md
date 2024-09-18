@@ -11,8 +11,8 @@ Many organizations face the following challenges when it comes to leave manageme
 
 ## The solution we are sharing with you  
 
-<img alt="ss" width="450" src="https://github.com/user-attachments/assets/cb66b319-2636-4c5b-8cd3-e44b58b02573" /> 
-<img alt="ss" width="512" src="https://github.com/user-attachments/assets/b3f9daeb-f535-4039-bbe6-80d054adff41" /><br /><br /> 
+<img alt="ss" width="430" src="https://github.com/user-attachments/assets/cb66b319-2636-4c5b-8cd3-e44b58b02573" /> 
+<img alt="ss" width="480" src="https://github.com/user-attachments/assets/b3f9daeb-f535-4039-bbe6-80d054adff41" /><br /><br /> 
 
 The Frappe Slack Connector effectively bridges the gap between your Frappe ERP system and Slack, creating a cohesive experience. By harnessing the strengths of both platforms, we deliver a solution that:
 
