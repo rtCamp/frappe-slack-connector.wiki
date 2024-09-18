@@ -2,7 +2,7 @@
 This is a walkthrough for the initial configuration step you would require to get your own Slack bot with Frappe!  
 Follow the steps once you have finished installation of `frappe-slack-connector` in your Frappe installation.
 
-_**NOTE**: All the tokens, names and 'secrets' are for demonstation purposes only. They were created for this documentation and are not valid._
+_**NOTE**: All the tokens, names and 'secrets' are for demonstration purposes only. They were created for this documentation and are not valid._
 
 ### Step 1: Create a Slack App
 
