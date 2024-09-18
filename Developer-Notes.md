@@ -22,9 +22,12 @@ precisely get the timing right. Checks if it should run the attendance
 notification, or just returns otherwise.
 
 ## API Endpoints
+These APIs can be consumed from the Frappe frontend for achieving various related features.
 - `/api/method/frappe_slack_connector.api.auth.connect_slack`: This endpoint is used to connect a user with Slack
 - `/api/method/frappe_slack_connector.api.test_slack_channel.test_channel`: A test message is sent using this route to the mentioned channel
-- `/api/method/slack_connector.api.attendance_summary.attendance_channel`: Used to trigger daily attendance message setup using scheduler.
+- `/api/method/slack_connector.api.attendance_summary.attendance_channel`: Used to trigger daily attendance message setup using scheduler. 
+
+_**Note**: for debugging `attendance_channel` function better use `bench execute frappe_slack_connector.api.attendance_summary.send_notification` that doesn't check if the attendance notification was already sent earlier._
 
 ## Webhook Handlers
 - `/api/method/frappe_slack_connector.api.slack_interactions.event`: Processes incoming Slack events, this is used as an entry-point for all slack related events. Dispatches the correct handler based on `action_id` or `callback_id` specified by Slack during invocation.
@@ -51,7 +54,8 @@ For more details, read [Slack docs](https://api.slack.com/authentication/verifyi
 _**NOTE**: Keep your signing secret secure and never expose it publicly._
 
 ## Debugging
-Errors from Frappe are handled and shown in Slack UI. Apart from that, internal errors are logged in `Error Log List` that you can access from the `awesomebar` in frappe navbar. (You can invoke it with `Cmd + G`)
+Errors from Frappe are handled and shown in Slack UI. Apart from that, internal errors are logged in `Error Log List` that you can access from the `awesomebar` in frappe navbar. (You can invoke it with `Cmd + G`)  
+For more indulged debugging, you can use [vscode-debugger](https://github.com/rtCamp/Frappe-Manager/wiki/code#fm-code) that comes with our own [frappe manager](https://github.com/rtCamp/Frappe-Manager).
 
 ## Known Issues and Limitations
 - Be mindful of Slack API rate limits, requests may fail if a lot of requests are made concurrently
