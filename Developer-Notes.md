@@ -30,6 +30,7 @@ These APIs can be consumed from the Frappe frontend for achieving various relate
 _**Note**: for debugging `attendance_channel` function better use `bench execute frappe_slack_connector.api.attendance_summary.send_notification` that doesn't check if the attendance notification was already sent earlier._
 
 ## Webhook Handlers
+These webhooks are set to enable Slack to communicate with our Frappe backend.
 - `/api/method/frappe_slack_connector.api.slack_interactions.event`: Processes incoming Slack events, this is used as an entry-point for all slack related events. Dispatches the correct handler based on `action_id` or `callback_id` specified by Slack during invocation.
 - `/api/method/frappe_slack_connector.api.slash_leave.slash_leave`: Webhook url for `/apply-leave` command, provides the functionality to create and handle new leave requests.
 
