@@ -1,9 +1,11 @@
-## Architecture Overview
+## Development Overview
 The Frappe Slack Connector App is built on top of the Frappe framework and integrates with Slack's API via Slack's own [Bolt framework](https://api.slack.com/bolt).
 
 ## Key Components
+New doctypes and few customisations are made to current doctypes from [frappe/hrms](https://github.com/frappe/hrms) to implement the functionality.
+
 ### 1. DocTypes
-- `Slack Settings`: Stores Slack API credentials and configuration, like time to send attendance updates
+- `Slack Settings`: Stores Slack API credentials and configuration, like time to send attendance updates. Stores the last sent attendance date and the message `ts` (unique timestamp) in hidden fields to refer it afterwards for late ERP leave submissions for the day.
 - `Slack User Meta`: Maps and stores Frappe users to Slack user IDs
 - `Leave Application`: Provides hooks to include Slack-specific behaviour
 
@@ -11,6 +13,7 @@ The Frappe Slack Connector App is built on top of the Frappe framework and integ
 - Uses [slack-bolt](https://api.slack.com/bolt) python library for communication with Slack API
 - Uses OAuth2 flow for Slack workspace authorization
 - Using traditional webhook approach instead of [Socket Mode](https://api.slack.com/apis/socket-mode)
+- Using [bolt kit](https://api.slack.com/block-kit) ui framework to create Slack user interfaces.
 
 ### 3. Background Jobs
 - Daily reminder job: Sends daily notifications about employees on leave. A
@@ -45,11 +48,14 @@ Use constant-time comparison (`hmac.compare_digest()`) to prevent timing attacks
 
 For more details, read [Slack docs](https://api.slack.com/authentication/verifying-requests-from-slack)
 
-NOTE: Keep your signing secret secure and never expose it publicly.
+_**NOTE**: Keep your signing secret secure and never expose it publicly._
+
+## Debugging
+Errors from Frappe are handled and shown in Slack UI. Apart from that, internal errors are logged in `Error Log List` that you can access from the `awesomebar` in frappe navbar. (You can invoke it with `Cmd + G`)
 
 ## Known Issues and Limitations
-- Rate limiting: Be aware of Slack API rate limits
-- Firewall and other restrictions: In case Slack is unable to connect with Frappe, make sure the application is hosted and is publicly accessible from Slack.
+- Be of Slack API rate limits, requests may fail if a lot of requests are made concurrently
+- In case Slack is unable to connect with Frappe, due to firewall or other restrictions, things can break with status code `417 Expectation Failed` and `curl-error`/`dispatch-failed` if it is unable to correctly invoke the method. Make sure the application is hosted and is publicly accessible from Slack.
 
 ## Future Improvements
 - Add timesheet integration
