@@ -25,7 +25,7 @@ notification, or just returns otherwise.
 These APIs can be consumed from the Frappe frontend for achieving various related features.
 - `/api/method/frappe_slack_connector.api.auth.connect_slack`: This endpoint is used to connect a user with Slack
 - `/api/method/frappe_slack_connector.api.test_slack_channel.test_channel`: A test message is sent using this route to the mentioned channel
-- `/api/method/slack_connector.api.attendance_summary.attendance_channel`: Used to trigger daily attendance message setup using scheduler. 
+- `/api/method/frappe_slack_connector.api.attendance_summary.attendance_channel`: Used to trigger daily attendance message setup using scheduler. 
 
 _**Note**: for debugging `attendance_channel` function better use `bench execute frappe_slack_connector.api.attendance_summary.send_notification` that doesn't check if the attendance notification was already sent earlier._
 
