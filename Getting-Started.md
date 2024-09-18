@@ -1,4 +1,4 @@
-## Frappe Slack Connector Installation Walkthrough
+## Installation and Setup
 
 ### Step 1: Create a Slack App
 
