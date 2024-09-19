@@ -1,4 +1,3 @@
-# Welcome to the Wiki
 In today's dynamic work environment and remote working culture, Slack has become a popular choice for enterprise users seeking efficient team communication. While Frappe ERP already offers robust leave management capabilities, integrating it with Slack can further enhance the user experience and streamline workflows. The Frappe-Slack Integration builds upon Frappe's existing strengths to offer an even more powerful and convenient solution for leave management.
 
 ## Features
