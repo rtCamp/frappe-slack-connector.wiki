@@ -4,8 +4,9 @@
    Frappe app that integrates the Leave Management module with Slack.
 </div>
 <br>
+<br>
 <div align="center">
-<img src="https://github.com/user-attachments/assets/39197ab9-e453-417d-9133-dcf257783bcc" alt="Frappe HR Logo">
+<img src="https://github.com/user-attachments/assets/39197ab9-e453-417d-9133-dcf257783bcc" width="1050" alt="Frappe HR Logo">
 </div>
 
 In today's dynamic work environment and remote working culture, Slack has become a popular choice for enterprise users seeking efficient team communication. While Frappe ERP already offers robust leave management capabilities, integrating it with Slack can further enhance the user experience and streamline workflows. The Frappe-Slack Integration builds upon Frappe's existing strengths to offer an even more powerful and convenient solution for leave management.
