@@ -3,16 +3,19 @@ In today's dynamic work environment and remote working culture, Slack has become
 ## Features
 
 ### Daily Leave Attendance
-<img alt="ss" width="450" src="https://github.com/user-attachments/assets/cb66b319-2636-4c5b-8cd3-e44b58b02573" />   
+<br>
+<img alt="ss" width="518" src="https://github.com/user-attachments/assets/cb66b319-2636-4c5b-8cd3-e44b58b02573" />   
 
 ### Leave Submission from Slack
+<br>
 <img width="518" alt="Screenshot 2024-09-19 at 1 25 37 PM" src="https://github.com/user-attachments/assets/8ed0e032-8380-4e96-aded-9eb99a94d088">
 
 ### Leave Approval within Slack
-<img alt="ss" width="512" src="https://github.com/user-attachments/assets/b3f9daeb-f535-4039-bbe6-80d054adff41" /><br />
+<br>
+<img alt="ss" width="518" src="https://github.com/user-attachments/assets/b3f9daeb-f535-4039-bbe6-80d054adff41" /><br />
 and much more...<br /><br /> 
 
-The Frappe-Slack Integration aims to augment Frappe's leave management system by:
+**The Frappe-Slack Integration aims to augment Frappe's leave management system by:**
 
 - **Unifying systems**: Seamlessly connecting Frappe Desk and Slack to provide a cohesive leave management experience across platforms.
 - **Accelerating processes**: Enhancing the already efficient approval processes in Frappe by leveraging Slack's real-time communication capabilities.
