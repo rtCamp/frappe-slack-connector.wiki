@@ -51,7 +51,7 @@ The URL should be: `https://<your_domain_here>/api/method/frappe_slack_connector
 
 ### Step 8: Customize the App Appearance
 
-You can customize the appearance of the app by uploading an icon, app name, and other display preferences.
+From *Basic Information* tab in sidebar, you can customize the appearance of the app by uploading an icon, app name, and other display preferences.
 
 <img width="773" alt="Customize appearance" src="https://github.com/user-attachments/assets/bded17ba-3c58-4d0f-a956-25b1b8ea7363">
 
