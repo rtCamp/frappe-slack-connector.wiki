@@ -101,6 +101,8 @@ Check the information from the initial screen and fill these up in the settings 
 - Attendance Channel ID
 - and the Time you'd want the attendance updates
 
+_**NOTE**_: _The bot needs to be invited to the Slack Channel before it can send messages. You can mention the bot in the channel and slack will add it. Also, after saving the configuration page, click on test channel to send a test message on the aforementioned channel so as to check the bot is able to send messages properly._<br/>
+
 <img width="1344" alt="Slack settings sync" src="https://github.com/user-attachments/assets/20356962-8605-494c-b53c-29d0069bae6b">
 
 ### Step 14: Completion
