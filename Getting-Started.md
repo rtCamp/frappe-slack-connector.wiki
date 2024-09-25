@@ -58,7 +58,7 @@ From *Basic Information* tab in sidebar, you can customize the appearance of the
 ### Step 9: Install the App in Your Workspace
 
 Once all configurations are done, now it's time to **Install App** to add it to your workspace. Just to do that, we have to set up OAuth Scope, i.e, the permissions the Bot would have on your Workspace.   
-To configure that, click on `permission scope` link just above the disabled 'Install to <workspace>' button or simply navigate to `OAuth and Permissions` tab from the sidebar.
+To configure that, navigate to `OAuth and Permissions` tab from the sidebar.
 
 <img width="1008" alt="Install app" src="https://github.com/user-attachments/assets/c0e7d155-dd97-404a-963b-f58334999810">
 
