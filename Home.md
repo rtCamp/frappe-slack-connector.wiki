@@ -1,12 +1,12 @@
 <div align="center">
-<img src="https://github.com/user-attachments/assets/041fd9b8-846f-455e-9ec5-18ddb76aeffc" height="128" alt="Frappe HR Logo">
+<img src="https://github.com/user-attachments/assets/041fd9b8-846f-455e-9ec5-18ddb76aeffc" height="128" alt="Frappe Slack Connector logo">
 <h2>Frappe Slack Connector</h2>
    Frappe app that integrates the Leave Management module with Slack.
 </div>
 <br>
 <br>
 <div align="center">
-<img src="https://github.com/user-attachments/assets/39197ab9-e453-417d-9133-dcf257783bcc" width="1050" alt="Frappe HR Logo">
+<img src="images/features.png" width="1050" alt="Apply for leave from Slack, approve or reject from a DM, daily attendance summary with live thread updates, birthday and work anniversary announcements">
 </div>
 <br>
 
@@ -21,3 +21,9 @@ In today's dynamic work environment and remote working culture, Slack has become
 
 The integration transforms the leave management process by bringing it directly into the communication platform the team already uses.
 By making leave management more accessible, efficient, and user-friendly, the idea is to empower organizations to focus more on the core objectives rather than administrative tasks.
+
+## Where to go next
+
+- [Features](Features): what the app posts to Slack, with screenshots.
+- [Getting Started](Getting-Started): create the Slack app, set scopes and URLs, fill in Slack Settings.
+- [Developer Notes](Developer-Notes): doctypes, background jobs, endpoints and debugging.

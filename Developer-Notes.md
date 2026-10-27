@@ -5,9 +5,10 @@ The Frappe Slack Connector App is built on top of the Frappe framework and integ
 New doctypes and few customisations are made to current doctypes from [frappe/hrms](https://github.com/frappe/hrms) to implement the functionality.
 
 ### 1. DocTypes
-- `Slack Settings`: Stores Slack API credentials and configuration, like time to send attendance updates. Stores the last sent attendance date and the message `ts` (unique timestamp) in hidden fields to refer it afterwards for late ERP leave submissions for the day.
-- `Slack User Meta`: Maps and stores Frappe users to Slack user IDs
-- `Leave Application`: Provides hooks to include Slack-specific behaviour
+- `Slack Settings`: Stores Slack API credentials and configuration, like time to send attendance updates. Stores the last sent attendance date, the message `ts` (unique timestamp) and the channel ID it was posted to in hidden fields, so same-day leaves can be announced in the thread and the summary edited in place.
+- `User Meta`: Maps and stores Frappe users to Slack user IDs (`custom_slack_userid`)
+- `Slack Channel`: List of workspace channels kept by the nightly channel sync, for linking projects to channels
+- `Leave Application`: Provides hooks to include Slack-specific behaviour. Custom fields keep the Slack references of the applicant DM and the attendance thread reply so later updates (approve, reject, cancel, discard) can edit those messages
 
 ### 2. Slack API Integration
 - Uses [slack-bolt](https://api.slack.com/bolt) python library for communication with Slack API
@@ -16,18 +17,20 @@ New doctypes and few customisations are made to current doctypes from [frappe/hr
 - Using [bolt kit](https://api.slack.com/block-kit) ui framework to create Slack user interfaces.
 
 ### 3. Background Jobs
-- Daily reminder job: Sends daily notifications about employees on leave. A
-background job is run in the `all` scheduler event, since it is hard to
-precisely get the timing right. Checks if it should run the attendance
-notification, or just returns otherwise.
+All of these run in the `all` scheduler event, since it is hard to precisely get the timing right; each checks whether it is due (and not already sent today) and returns otherwise.
+- Attendance summary (`tasks/attendance_summary.py`): posts who is on leave today to the attendance channel; the post is edited in place when leaves change during the day.
+- Celebrations (`tasks/celebrations.py`): posts birthdays and work anniversaries, optional.
+- Timesheet reminder (`tasks/send_daily_reminder.py`): DMs employees who have not filled the previous working day (requires next-pms).
+- Resource allocation updates (requires next-pms).
+- Slack user sync and Slack channel sync (`api/sync_slack_settings.py`): nightly.
 
 ## API Endpoints
 These APIs can be consumed from the Frappe frontend for achieving various related features.
 - `/api/method/frappe_slack_connector.api.auth.connect_slack`: This endpoint is used to connect a user with Slack
 - `/api/method/frappe_slack_connector.api.test_slack_channel.test_channel`: A test message is sent using this route to the mentioned channel
-- `/api/method/frappe_slack_connector.api.attendance_summary.attendance_channel`: Used to trigger daily attendance message setup using scheduler. 
+- `/api/method/frappe_slack_connector.tasks.attendance_summary.attendance_channel`: Used to trigger daily attendance message setup using scheduler. 
 
-_**Note**: for debugging `attendance_channel` function better use `bench execute frappe_slack_connector.api.attendance_summary.send_notification` that doesn't check if the attendance notification was already sent earlier._
+_**Note**: for debugging `attendance_channel` function better use `bench execute frappe_slack_connector.tasks.attendance_summary.send_notification` that doesn't check if the attendance notification was already sent earlier._
 
 ## Webhook Handlers
 These webhooks are set to enable Slack to communicate with our Frappe backend.
